@@ -1,0 +1,408 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+.controls {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1000;
+    background: white;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.hoods-panel {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+    background: white;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    max-width: 250px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.fights-panel {
+    position: absolute;
+    top: 320px;
+    right: 10px;
+    z-index: 1000;
+    background: white;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    max-width: 250px;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.history-panel {
+    position: absolute;
+    top: 580px;
+    right: 10px;
+    z-index: 1000;
+    background: white;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    max-width: 250px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.user-panel {
+    position: absolute;
+    top: 10px;
+    left: 270px;
+    z-index: 1000;
+    background: white;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    min-width: 250px;
+}
+
+.user-address, .user-balance {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.user-address {
+    font-family: monospace;
+    word-break: break-all;
+}
+
+.user-balance {
+    font-weight: bold;
+    color: #28a745;
+}
+
+#connectWalletBtn, #disconnectWalletBtn {
+    background: #512da8;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    width: 100%;
+    margin-top: 5px;
+}
+
+#connectWalletBtn:hover, #disconnectWalletBtn:hover {
+    background: #3f1a7a;
+}
+
+#disconnectWalletBtn {
+    background: #dc3545;
+    margin-top: 10px;
+}
+
+#disconnectWalletBtn:hover {
+    background: #c82333;
+}
+
+.fights-panel h3, .hoods-panel h3, .history-panel h3 {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.hood-item {
+    padding: 8px;
+    margin: 5px 0;
+    background: #f8f9fa;
+    border-radius: 3px;
+    border-left: 4px solid #ff0000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.group-item {
+    padding: 10px;
+    margin: 8px 0;
+    background: #f8f9fa;
+    border-radius: 5px;
+    border-left: 4px solid #007cba;
+}
+
+.hood-name {
+    font-weight: bold;
+    color: #333;
+    font-size: 14px;
+}
+
+.group-name {
+    font-weight: bold;
+    color: #333;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.hood-info {
+    font-size: 12px;
+    color: #666;
+}
+
+.group-hoods {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.delete-hood {
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    padding: 4px 8px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.delete-hood:hover {
+    background: #c82333;
+}
+
+.no-hoods {
+    color: #999;
+    font-style: italic;
+    margin: 0;
+    font-size: 14px;
+}
+
+.controls button {
+    margin-right: 10px;
+    padding: 8px 15px;
+    background: #007cba;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.controls button:hover {
+    background: #005a87;
+}
+
+#status {
+    font-size: 14px;
+    color: #666;
+}
+
+#map {
+    height: 100vh;
+    width: 100%;
+}
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 15% auto;
+    padding: 20px;
+    border-radius: 5px;
+    width: 300px;
+    text-align: center;
+}
+
+.modal-content h3 {
+    margin-top: 0;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 8px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    box-sizing: border-box;
+}
+
+.modal-buttons {
+    margin-top: 15px;
+}
+
+.modal-buttons button {
+    margin: 0 5px;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.modal-buttons button:first-child {
+    background: #28a745;
+    color: white;
+}
+
+.modal-buttons button:last-child {
+    background: #dc3545;
+    color: white;
+}
+
+.fight-status {
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.fight-timer {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.fight-inactive {
+    color: #28a745;
+}
+
+.start-fight-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 12px;
+    width: 100%;
+}
+
+.start-fight-btn:hover {
+    background: #c82333;
+}
+
+.start-fight-btn:disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+}
+
+.fight-history-item {
+    padding: 8px;
+    margin: 5px 0;
+    background: #f8f9fa;
+    border-radius: 3px;
+    border-left: 4px solid #28a745;
+}
+
+.winner-name {
+    font-weight: bold;
+    color: #28a745;
+    font-size: 14px;
+}
+
+.fight-date {
+    font-size: 11px;
+    color: #666;
+    margin-top: 2px;
+}
+
+.fight-group {
+    font-size: 12px;
+    color: #666;
+    margin-top: 2px;
+}
+
+.no-fights {
+    color: #999;
+    font-style: italic;
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Fight history styles */
+.history-item {
+    padding: 8px;
+    margin: 5px 0;
+    background: #f8f9fa;
+    border-radius: 3px;
+    border-left: 4px solid #28a745;
+    font-size: 13px;
+}
+
+.history-group {
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 3px;
+}
+
+.history-winner {
+    color: #28a745;
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
+.history-time {
+    color: #666;
+    font-size: 11px;
+}
+
+.no-history {
+    color: #999;
+    font-style: italic;
+    margin: 0;
+    font-size: 14px;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.user-name, .user-wallet {
+    margin: 5px 0;
+    font-weight: bold;
+}
+
+.betting-info {
+    margin: 15px 0;
+    padding: 10px;
+    background: #f5f5f5;
+    border-radius: 5px;
+}
+
+.betting-info div {
+    margin: 5px 0;
+    font-weight: bold;
+}
+
+#betAmountInput, #fundsAmountInput {
+    width: 100%;
+    padding: 8px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    box-sizing: border-box;
+}
+
+#addFundsBtn {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#addFundsBtn:hover {
+    background: #218838;
+}
+
+/* Grayscale filter for the map */
+.ol-bw {
+    filter: grayscale(100%);
+}

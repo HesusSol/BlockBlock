@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chicago Neighborhoods Map</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v8.2.0/ol.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="controls">
+        <button id="addHoodBtn">Add new hood</button>
+        <button id="stopDrawingBtn" style="display: none;">Stop drawing</button>
+        <span id="status">Click "Add new hood" to start drawing</span>
+    </div>
+    
+    <div class="user-panel">
+        <h3>Wallet</h3>
+        <div id="walletStatus">
+            <button id="connectWalletBtn">Connect Solflare Wallet</button>
+        </div>
+        <div id="walletInfo" style="display: none;">
+            <div class="user-address">Address: <span id="userAddress"></span></div>
+            <div class="user-balance">Balance: <span id="userBalance">0</span> SOL</div>
+            <button id="disconnectWalletBtn">Disconnect</button>
+        </div>
+    </div>
+    
+    <div class="hoods-panel">
+        <h3>Saved Hoods</h3>
+        <div id="hoodsList">
+            <p class="no-hoods">No hoods saved yet</p>
+        </div>
+    </div>
+    
+    <div class="fights-panel">
+        <h3>Hood Fights</h3>
+        <div id="groupsList"></div>
+    </div>
+    
+    <div class="history-panel">
+        <h3>Fight History</h3>
+        <div id="fightHistory">
+            <p class="no-fights">No fights completed yet</p>
+        </div>
+    </div>
+    
+    <div id="map"></div>
+    
+    <!-- Modal dialog for hood name -->
+    <div id="hoodModal" class="modal">
+        <div class="modal-content">
+            <h3>Enter Hood Name</h3>
+            <input type="text" id="hoodNameInput" placeholder="Hood name..." />
+            <div class="modal-buttons">
+                <button id="saveHoodBtn">Save</button>
+                <button id="cancelHoodBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal dialog for betting -->
+    <div id="bettingModal" class="modal">
+        <div class="modal-content">
+            <h3>Place Bet</h3>
+            <div class="betting-info">
+                <div>Hood: <span id="bettingHoodName"></span></div>
+                <div>Group: <span id="bettingGroupName"></span></div>
+                <div>Your Balance: <span id="modalUserBalance">0</span> SOL</div>
+            </div>
+            <input type="number" id="betAmountInput" placeholder="Enter bet amount in SOL..." min="0.001" step="0.001" />
+            <div class="modal-buttons">
+                <button id="placeBetBtn">Place Bet</button>
+                <button id="cancelBetBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/ol@v8.2.0/dist/ol.js"></script>
+    <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
