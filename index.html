@@ -1,83 +1,216 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chicago Neighborhoods Map</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v8.2.0/ol.css" />
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/ol@v8.2.0/ol.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
     <div class="controls">
-        <button id="addHoodBtn">Add new hood</button>
-        <button id="stopDrawingBtn" style="display: none;">Stop drawing</button>
-        <span id="status">Click "Add new hood" to start drawing</span>
+      <button id="addHoodBtn">Add new hood</button>
+      <button id="stopDrawingBtn" style="display: none">Stop drawing</button>
+      <button id="resetPanelsBtn" title="Reset panel positions">
+        ⟲ Reset Panels
+      </button>
+      <span id="status">Click "Add new hood" to start drawing</span>
     </div>
-    
+
     <div class="user-panel">
+      <div class="panel-header">
         <h3>Wallet</h3>
+        <span
+          class="dropdown-arrow"
+          id="walletArrow"
+          onclick="togglePanel('walletPanel')"
+          >▼</span
+        >
+      </div>
+      <div id="walletPanel" class="panel-content">
         <div id="walletStatus">
-            <button id="connectWalletBtn">Connect Solflare Wallet</button>
+          <button id="connectWalletBtn">Connect Solflare Wallet</button>
         </div>
-        <div id="walletInfo" style="display: none;">
-            <div class="user-address">Address: <span id="userAddress"></span></div>
-            <div class="user-balance">Balance: <span id="userBalance">0</span> SOL</div>
-            <button id="disconnectWalletBtn">Disconnect</button>
+        <div id="walletInfo" style="display: none">
+          <div class="user-name">User: <span id="userName"></span></div>
+          <div class="user-address">
+            Address: <span id="userAddress"></span>
+          </div>
+          <div class="user-balance">
+            Balance: <span id="userBalance">0</span> SOL
+          </div>
+          <div
+            class="devnet-info"
+            style="
+              margin: 10px 0;
+              padding: 8px;
+              background: #e3f2fd;
+              border-radius: 4px;
+              font-size: 12px;
+            "
+          >
+            <div>🧪 <strong>Devnet Mode</strong></div>
+            <div>
+              Need test tokens?
+              <a href="#" id="getTestTokensBtn" style="color: #1976d2"
+                >Get Test Tokens</a
+              >
+            </div>
+          </div>
+          <button id="disconnectWalletBtn">Disconnect</button>
         </div>
+      </div>
     </div>
-    
+
     <div class="hoods-panel">
+      <div class="panel-header">
         <h3>Saved Hoods</h3>
+        <span
+          class="dropdown-arrow"
+          id="hoodsArrow"
+          onclick="togglePanel('hoodsPanel')"
+          >▼</span
+        >
+      </div>
+      <div id="hoodsPanel" class="panel-content">
         <div id="hoodsList">
-            <p class="no-hoods">No hoods saved yet</p>
+          <p class="no-hoods">No hoods saved yet</p>
         </div>
+      </div>
     </div>
-    
+
     <div class="fights-panel">
+      <div class="panel-header">
         <h3>Hood Fights</h3>
+        <span
+          class="dropdown-arrow"
+          id="fightsArrow"
+          onclick="togglePanel('fightsPanel')"
+          >▼</span
+        >
+      </div>
+      <div id="fightsPanel" class="panel-content">
         <div id="groupsList"></div>
+      </div>
     </div>
-    
+
     <div class="history-panel">
+      <div class="panel-header">
         <h3>Fight History</h3>
+        <span
+          class="dropdown-arrow"
+          id="historyArrow"
+          onclick="togglePanel('historyPanel')"
+          >▼</span
+        >
+      </div>
+      <div id="historyPanel" class="panel-content">
         <div id="fightHistory">
-            <p class="no-fights">No fights completed yet</p>
+          <p class="no-fights">No fights completed yet</p>
         </div>
+      </div>
     </div>
-    
+
     <div id="map"></div>
-    
+
     <!-- Modal dialog for hood name -->
     <div id="hoodModal" class="modal">
-        <div class="modal-content">
-            <h3>Enter Hood Name</h3>
-            <input type="text" id="hoodNameInput" placeholder="Hood name..." />
-            <div class="modal-buttons">
-                <button id="saveHoodBtn">Save</button>
-                <button id="cancelHoodBtn">Cancel</button>
-            </div>
+      <div class="modal-content">
+        <h3>Enter Hood Name</h3>
+        <input type="text" id="hoodNameInput" placeholder="Hood name..." />
+        <div class="modal-buttons">
+          <button id="saveHoodBtn">Save</button>
+          <button id="cancelHoodBtn">Cancel</button>
         </div>
+      </div>
     </div>
-    
+
     <!-- Modal dialog for betting -->
     <div id="bettingModal" class="modal">
-        <div class="modal-content">
-            <h3>Place Bet</h3>
-            <div class="betting-info">
-                <div>Hood: <span id="bettingHoodName"></span></div>
-                <div>Group: <span id="bettingGroupName"></span></div>
-                <div>Your Balance: <span id="modalUserBalance">0</span> SOL</div>
-            </div>
-            <input type="number" id="betAmountInput" placeholder="Enter bet amount in SOL..." min="0.001" step="0.001" />
-            <div class="modal-buttons">
-                <button id="placeBetBtn">Place Bet</button>
-                <button id="cancelBetBtn">Cancel</button>
-            </div>
+      <div class="modal-content">
+        <h3>Place Bet</h3>
+        <div class="betting-info">
+          <div>Hood: <span id="bettingHoodName"></span></div>
+          <div>Group: <span id="bettingGroupName"></span></div>
+          <div>Your Balance: <span id="modalUserBalance">0</span> SOL</div>
         </div>
+        <input
+          type="number"
+          id="betAmountInput"
+          placeholder="Enter bet amount in SOL..."
+          min="0.001"
+          step="0.001"
+        />
+        <div class="modal-buttons">
+          <button id="placeBetBtn">Place Bet</button>
+          <button id="cancelBetBtn">Cancel</button>
+        </div>
+      </div>
     </div>
-    
+
+    <!-- Modal dialog for username setup -->
+    <div id="usernameModal" class="modal">
+      <div class="modal-content">
+        <h3>Create Your Username</h3>
+        <p>Welcome! Please choose a username to complete your registration.</p>
+        <div class="user-info">
+          <div>Wallet: <span id="modalWalletAddress"></span></div>
+        </div>
+        <input
+          type="text"
+          id="usernameInput"
+          placeholder="Enter username (3-20 characters)..."
+          maxlength="20"
+          pattern="[a-zA-Z0-9_]+"
+        />
+        <div class="username-requirements">
+          <small>Username requirements:</small>
+          <ul>
+            <li>3-20 characters long</li>
+            <li>Only letters, numbers, and underscores</li>
+            <li>Must be unique</li>
+          </ul>
+        </div>
+        <div class="modal-buttons">
+          <button id="saveUsernameBtn">Create Username</button>
+        </div>
+        <div class="username-note">
+          <small
+            ><strong>Note:</strong> You cannot access the app without setting a
+            username.</small
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal dialog for test token faucet -->
+    <div id="faucetModal" class="modal">
+      <div class="modal-content">
+        <h3>Get Test Tokens</h3>
+        <p>Get free HOOD tokens for testing on devnet!</p>
+        <div class="user-info">
+          <div>Your Address: <span id="faucetWalletAddress"></span></div>
+          <div>
+            Current Balance: <span id="faucetCurrentBalance">0</span> HOOD
+          </div>
+        </div>
+        <div class="faucet-info">
+          <div>
+            🎁 You can get <strong>1,000 HOOD tokens</strong> per request
+          </div>
+          <div>⏰ One request per minute per address</div>
+        </div>
+        <div class="modal-buttons">
+          <button id="requestTokensBtn">Request 1,000 HOOD Tokens</button>
+          <button id="closeFaucetBtn">Close</button>
+        </div>
+      </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/ol@v8.2.0/dist/ol.js"></script>
-    <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
     <script src="script.js"></script>
-</body>
+  </body>
 </html>

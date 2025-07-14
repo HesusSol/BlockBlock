@@ -1,408 +1,695 @@
 body {
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
 }
 
 .controls {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    z-index: 1000;
-    background: white;
-    padding: 10px;
-    border-radius: 5px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1000;
+  background: white;
+  padding: 10px;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
 
 .hoods-panel {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    z-index: 1000;
-    background: white;
-    padding: 15px;
-    border-radius: 5px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-    max-width: 250px;
-    max-height: 300px;
-    overflow-y: auto;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1000;
+  background: white;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  max-width: 250px;
+  min-width: 200px;
+  margin-bottom: 10px;
 }
 
 .fights-panel {
-    position: absolute;
-    top: 320px;
-    right: 10px;
-    z-index: 1000;
-    background: white;
-    padding: 15px;
-    border-radius: 5px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-    max-width: 250px;
-    max-height: 250px;
-    overflow-y: auto;
+  position: absolute;
+  top: 150px;
+  right: 10px;
+  z-index: 1000;
+  background: white;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  max-width: 250px;
+  min-width: 200px;
+  margin-bottom: 10px;
 }
 
 .history-panel {
-    position: absolute;
-    top: 580px;
-    right: 10px;
-    z-index: 1000;
-    background: white;
-    padding: 15px;
-    border-radius: 5px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-    max-width: 250px;
-    max-height: 300px;
-    overflow-y: auto;
+  position: absolute;
+  top: 290px;
+  right: 10px;
+  z-index: 1000;
+  background: white;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  max-width: 250px;
+  min-width: 200px;
+  margin-bottom: 10px;
 }
 
 .user-panel {
-    position: absolute;
-    top: 10px;
-    left: 270px;
-    z-index: 1000;
-    background: white;
-    padding: 15px;
-    border-radius: 5px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-    min-width: 250px;
+  position: absolute;
+  top: 10px;
+  left: 270px;
+  z-index: 1000;
+  background: white;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  min-width: 250px;
 }
 
-.user-address, .user-balance {
-    margin: 8px 0;
-    font-size: 14px;
+/* Panel header styles */
+.panel-header {
+  padding: 12px 15px;
+  cursor: move;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f9fa;
+  border-radius: 5px 5px 0 0;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  user-select: none;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.panel-header:hover {
+  background: #e9ecef;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.panel-header.dragging {
+  cursor: grabbing;
+  background: #dee2e6;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.panel-header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #333;
+  font-weight: 600;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+
+.panel-header h3::before {
+  content: "⋮⋮";
+  font-size: 12px;
+  color: #999;
+  margin-right: 8px;
+  line-height: 1;
+  letter-spacing: -2px;
+  transform: rotate(90deg);
+}
+
+.dropdown-arrow {
+  font-size: 14px;
+  color: #666;
+  transition: transform 0.3s ease, color 0.2s ease;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 5px;
+  margin: -5px;
+  border-radius: 3px;
+}
+
+.dropdown-arrow:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-arrow.collapsed {
+  transform: rotate(-90deg);
+  color: #999;
+}
+
+.panel-header:hover .dropdown-arrow {
+  color: #333;
+}
+
+/* Panel content styles */
+.panel-content {
+  padding: 15px;
+  max-height: 300px;
+  overflow-y: auto;
+  transition: max-height 0.3s ease, padding 0.3s ease, opacity 0.3s ease;
+  opacity: 1;
+}
+
+.panel-content.collapsed {
+  max-height: 0;
+  padding: 0 15px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.user-address,
+.user-balance {
+  margin: 8px 0;
+  font-size: 14px;
 }
 
 .user-address {
-    font-family: monospace;
-    word-break: break-all;
+  font-family: monospace;
+  word-break: break-all;
 }
 
 .user-balance {
-    font-weight: bold;
-    color: #28a745;
+  font-weight: bold;
+  color: #28a745;
 }
 
-#connectWalletBtn, #disconnectWalletBtn {
-    background: #512da8;
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 14px;
-    width: 100%;
-    margin-top: 5px;
+#connectWalletBtn,
+#disconnectWalletBtn {
+  background: #512da8;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  width: 100%;
+  margin-top: 5px;
 }
 
-#connectWalletBtn:hover, #disconnectWalletBtn:hover {
-    background: #3f1a7a;
+#connectWalletBtn:hover,
+#disconnectWalletBtn:hover {
+  background: #3f1a7a;
 }
 
 #disconnectWalletBtn {
-    background: #dc3545;
-    margin-top: 10px;
+  background: #dc3545;
+  margin-top: 10px;
 }
 
 #disconnectWalletBtn:hover {
-    background: #c82333;
-}
-
-.fights-panel h3, .hoods-panel h3, .history-panel h3 {
-    margin: 0 0 10px 0;
-    font-size: 16px;
-    color: #333;
+  background: #c82333;
 }
 
 .hood-item {
-    padding: 8px;
-    margin: 5px 0;
-    background: #f8f9fa;
-    border-radius: 3px;
-    border-left: 4px solid #ff0000;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  padding: 8px;
+  margin: 5px 0;
+  background: #f8f9fa;
+  border-radius: 3px;
+  border-left: 4px solid #ff0000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .group-item {
-    padding: 10px;
-    margin: 8px 0;
-    background: #f8f9fa;
-    border-radius: 5px;
-    border-left: 4px solid #007cba;
+  padding: 10px;
+  margin: 8px 0;
+  background: #f8f9fa;
+  border-radius: 5px;
+  border-left: 4px solid #007cba;
 }
 
 .hood-name {
-    font-weight: bold;
-    color: #333;
-    font-size: 14px;
+  font-weight: bold;
+  color: #333;
+  font-size: 14px;
 }
 
 .group-name {
-    font-weight: bold;
-    color: #333;
-    font-size: 14px;
-    margin-bottom: 5px;
+  font-weight: bold;
+  color: #333;
+  font-size: 14px;
+  margin-bottom: 5px;
 }
 
 .hood-info {
-    font-size: 12px;
-    color: #666;
+  font-size: 12px;
+  color: #666;
 }
 
 .group-hoods {
-    font-size: 12px;
-    color: #666;
-    margin-bottom: 8px;
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 8px;
 }
 
 .delete-hood {
-    background: #dc3545;
-    color: white;
-    border: none;
-    border-radius: 3px;
-    padding: 4px 8px;
-    cursor: pointer;
-    font-size: 12px;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 12px;
 }
 
 .delete-hood:hover {
-    background: #c82333;
+  background: #c82333;
 }
 
 .no-hoods {
-    color: #999;
-    font-style: italic;
-    margin: 0;
-    font-size: 14px;
+  color: #999;
+  font-style: italic;
+  margin: 0;
+  font-size: 14px;
 }
 
 .controls button {
-    margin-right: 10px;
-    padding: 8px 15px;
-    background: #007cba;
-    color: white;
-    border: none;
-    border-radius: 3px;
-    cursor: pointer;
+  margin-right: 10px;
+  padding: 8px 15px;
+  background: #007cba;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
 }
 
 .controls button:hover {
-    background: #005a87;
+  background: #005a87;
+}
+
+#resetPanelsBtn {
+  background: #6c757d;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+#resetPanelsBtn:hover {
+  background: #5a6268;
 }
 
 #status {
-    font-size: 14px;
-    color: #666;
+  font-size: 14px;
+  color: #666;
 }
 
 #map {
-    height: 100vh;
-    width: 100%;
+  height: 100vh;
+  width: 100%;
 }
 
 /* Modal styles */
 .modal {
-    display: none;
-    position: fixed;
-    z-index: 2000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0,0,0,0.5);
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
 }
 
 .modal-content {
-    background-color: white;
-    margin: 15% auto;
-    padding: 20px;
-    border-radius: 5px;
-    width: 300px;
-    text-align: center;
+  background-color: white;
+  margin: 15% auto;
+  padding: 20px;
+  border-radius: 5px;
+  width: 300px;
+  text-align: center;
 }
 
 .modal-content h3 {
-    margin-top: 0;
+  margin-top: 0;
 }
 
 .modal-content input {
-    width: 100%;
-    padding: 8px;
-    margin: 10px 0;
-    border: 1px solid #ddd;
-    border-radius: 3px;
-    box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  box-sizing: border-box;
 }
 
 .modal-buttons {
-    margin-top: 15px;
+  margin-top: 15px;
 }
 
 .modal-buttons button {
-    margin: 0 5px;
-    padding: 8px 15px;
-    border: none;
-    border-radius: 3px;
-    cursor: pointer;
+  margin: 0 5px;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
 }
 
 .modal-buttons button:first-child {
-    background: #28a745;
-    color: white;
+  background: #28a745;
+  color: white;
 }
 
 .modal-buttons button:last-child {
-    background: #dc3545;
-    color: white;
+  background: #dc3545;
+  color: white;
+}
+
+/* Username modal specific styles */
+.user-info {
+  margin: 15px 0;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.user-info div {
+  margin: 5px 0;
+}
+
+.username-requirements {
+  text-align: left;
+  margin: 15px 0;
+  padding: 10px;
+  background: #e3f2fd;
+  border-radius: 5px;
+  border-left: 4px solid #2196f3;
+}
+
+.username-requirements small {
+  font-weight: bold;
+  color: #1976d2;
+}
+
+.username-requirements ul {
+  margin: 8px 0 0 0;
+  padding-left: 20px;
+}
+
+.username-requirements li {
+  margin: 3px 0;
+  font-size: 12px;
+  color: #424242;
+}
+
+.username-note {
+  margin-top: 15px;
+  padding: 10px;
+  background: #fff3cd;
+  border-radius: 5px;
+  border-left: 4px solid #ffc107;
+}
+
+.username-note small {
+  color: #856404;
+}
+
+#usernameModal .modal-content {
+  width: 400px;
+  max-width: 90vw;
+}
+
+#usernameModal .modal-buttons button {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* Faucet modal specific styles */
+.faucet-info {
+  margin: 15px 0;
+  padding: 12px;
+  background: #e8f5e8;
+  border-radius: 5px;
+  border-left: 4px solid #4caf50;
+}
+
+.faucet-info div {
+  margin: 5px 0;
+  font-size: 14px;
+  color: #2e7d32;
+}
+
+#faucetModal .modal-content {
+  width: 400px;
+  max-width: 90vw;
+}
+
+#requestTokensBtn {
+  background: #4caf50 !important;
+  color: white !important;
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+#requestTokensBtn:hover {
+  background: #45a049 !important;
+}
+
+#requestTokensBtn:disabled {
+  background: #cccccc !important;
+  cursor: not-allowed;
+}
+
+#closeFaucetBtn {
+  background: #757575 !important;
+  color: white !important;
+  width: 100%;
+  padding: 8px;
 }
 
 .fight-status {
-    font-size: 12px;
-    margin-bottom: 8px;
+  font-size: 12px;
+  margin-bottom: 8px;
 }
 
 .fight-timer {
-    color: #dc3545;
-    font-weight: bold;
+  color: #dc3545;
+  font-weight: bold;
 }
 
 .fight-inactive {
-    color: #28a745;
+  color: #28a745;
 }
 
 .start-fight-btn {
-    background: #dc3545;
-    color: white;
-    border: none;
-    border-radius: 3px;
-    padding: 6px 12px;
-    cursor: pointer;
-    font-size: 12px;
-    width: 100%;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 12px;
+  width: 100%;
 }
 
 .start-fight-btn:hover {
-    background: #c82333;
+  background: #c82333;
 }
 
 .start-fight-btn:disabled {
-    background: #6c757d;
-    cursor: not-allowed;
+  background: #6c757d;
+  cursor: not-allowed;
 }
 
 .fight-history-item {
-    padding: 8px;
-    margin: 5px 0;
-    background: #f8f9fa;
-    border-radius: 3px;
-    border-left: 4px solid #28a745;
+  padding: 8px;
+  margin: 5px 0;
+  background: #f8f9fa;
+  border-radius: 3px;
+  border-left: 4px solid #28a745;
 }
 
 .winner-name {
-    font-weight: bold;
-    color: #28a745;
-    font-size: 14px;
+  font-weight: bold;
+  color: #28a745;
+  font-size: 14px;
 }
 
 .fight-date {
-    font-size: 11px;
-    color: #666;
-    margin-top: 2px;
+  font-size: 11px;
+  color: #666;
+  margin-top: 2px;
 }
 
 .fight-group {
-    font-size: 12px;
-    color: #666;
-    margin-top: 2px;
+  font-size: 12px;
+  color: #666;
+  margin-top: 2px;
 }
 
 .no-fights {
-    color: #999;
-    font-style: italic;
-    margin: 0;
-    font-size: 14px;
+  color: #999;
+  font-style: italic;
+  margin: 0;
+  font-size: 14px;
 }
 
 /* Fight history styles */
 .history-item {
-    padding: 8px;
-    margin: 5px 0;
-    background: #f8f9fa;
-    border-radius: 3px;
-    border-left: 4px solid #28a745;
-    font-size: 13px;
+  padding: 8px;
+  margin: 5px 0;
+  background: #f8f9fa;
+  border-radius: 3px;
+  border-left: 4px solid #28a745;
+  font-size: 13px;
 }
 
 .history-group {
-    font-weight: bold;
-    color: #333;
-    margin-bottom: 3px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 3px;
 }
 
 .history-winner {
-    color: #28a745;
-    font-weight: 500;
-    margin-bottom: 2px;
+  color: #28a745;
+  font-weight: 500;
+  margin-bottom: 2px;
 }
 
 .history-time {
-    color: #666;
-    font-size: 11px;
+  color: #666;
+  font-size: 11px;
 }
 
 .no-history {
-    color: #999;
-    font-style: italic;
-    margin: 0;
-    font-size: 14px;
-    text-align: center;
-    padding: 20px 0;
+  color: #999;
+  font-style: italic;
+  margin: 0;
+  font-size: 14px;
+  text-align: center;
+  padding: 20px 0;
 }
 
-.user-name, .user-wallet {
-    margin: 5px 0;
-    font-weight: bold;
+.user-name,
+.user-wallet {
+  margin: 5px 0;
+  font-weight: bold;
 }
 
 .betting-info {
-    margin: 15px 0;
-    padding: 10px;
-    background: #f5f5f5;
-    border-radius: 5px;
+  margin: 15px 0;
+  padding: 10px;
+  background: #f5f5f5;
+  border-radius: 5px;
 }
 
 .betting-info div {
-    margin: 5px 0;
-    font-weight: bold;
+  margin: 5px 0;
+  font-weight: bold;
 }
 
-#betAmountInput, #fundsAmountInput {
-    width: 100%;
-    padding: 8px;
-    margin: 10px 0;
-    border: 1px solid #ddd;
-    border-radius: 3px;
-    box-sizing: border-box;
+#betAmountInput,
+#fundsAmountInput {
+  width: 100%;
+  padding: 8px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  box-sizing: border-box;
 }
 
 #addFundsBtn {
-    background: #28a745;
-    color: white;
-    border: none;
-    padding: 8px 12px;
-    border-radius: 3px;
-    cursor: pointer;
-    margin-top: 10px;
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  margin-top: 10px;
 }
 
 #addFundsBtn:hover {
-    background: #218838;
+  background: #218838;
 }
 
 /* Grayscale filter for the map */
 .ol-bw {
-    filter: grayscale(100%);
+  filter: grayscale(100%);
+}
+
+/* Mobile responsiveness for panels */
+@media (max-width: 768px) {
+  .user-panel {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    min-width: auto;
+    max-width: none;
+  }
+
+  .hoods-panel {
+    position: fixed;
+    top: 200px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    min-width: auto;
+    max-width: none;
+  }
+
+  .fights-panel {
+    position: fixed;
+    top: 340px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    min-width: auto;
+    max-width: none;
+  }
+
+  .history-panel {
+    position: fixed;
+    top: 480px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    min-width: auto;
+    max-width: none;
+  }
+
+  .controls {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    top: auto;
+  }
+}
+
+/* Improved panel content scrolling */
+.panel-content {
+  scrollbar-width: thin;
+  scrollbar-color: #ccc #f1f1f1;
+}
+
+.panel-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.panel-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.panel-content::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+.panel-content::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+/* Draggable panel styles */
+.panel-dragging {
+  z-index: 2000;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transform: scale(1.02);
+  transition: transform 0.1s ease;
+}
+
+.panel-placeholder {
+  opacity: 0.5;
+  border: 2px dashed #ccc;
+  background: transparent;
 }
